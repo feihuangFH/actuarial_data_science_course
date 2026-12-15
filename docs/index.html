@@ -588,6 +588,12 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <section id="datathon" class="level2">
 <h2 class="anchored" data-anchor-id="datathon">Industry case competition: Actuarial Datathon</h2>
 <p>The <strong>Actuarial Datathon</strong> is an industry case competition embedded in the UNSW course <em>Actuarial Data Science Applications</em> (ACTL4305 / ACTL5305), which sits on the Actuaries Institute <strong>Part II Data Science Principles</strong> pathway. It is designed so that a single, coherent business challenge runs through the term while several partners contribute different lenses—data and domain context, consulting practice, and entrepreneurship.</p>
+<p>We see the Datathon as a cognitive gym for developing three core capabilities for the future workforce:</p>
+<ul>
+<li>Strong domain knowledge to understand complex problems and ask the right questions.</li>
+<li>AI capability combined with professional judgement to leverage technology effectively, critically, and responsibly.</li>
+<li>Interpersonal skills to collaborate, communicate, and translate technical insights into meaningful business decisions.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -655,40 +661,47 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <tbody>
 <tr class="odd">
 <td>ACTL4305/5305</td>
+<td>2026</td>
+<td>Datathon: Insurance pricing promises and transparency</td>
+<td>Finity Consulting, Taylor Fry, AMP</td>
+<td><a href="https://www.youtube.com/watch?v=twANeONpF0w">Event video</a></td>
+</tr>
+<tr class="even">
+<td>ACTL4305/5305</td>
 <td>2025</td>
 <td>Datathon: Travel insurance conversion — insights and growth opportunities</td>
 <td>Freely, Zurich Cover-More, Taylor Fry</td>
 <td><a href="https://www.youtube.com/watch?v=sY0B_J-ybPo">Event video</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>ACTL4305/5305</td>
 <td>2024</td>
 <td>Datathon: Competing for pet insurance customers — a pricing competition</td>
 <td>Fetch, AirTree, Finity</td>
 <td><a href="https://www.youtube.com/watch?v=X3N4V0luD7I">Event video</a> · <a href="https://actuaries.asn.au/research-analysis/when-students-become-startups">When Students Become Startups</a> (<em>Actuaries Digital</em>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>ACTL4305/5305</td>
 <td>2023</td>
 <td>Sandbox: Understanding bushfire event risk across Australia</td>
 <td>Suncorp</td>
 <td><a href="https://www.youtube.com/watch?v=6pVyswvoy3c">Event video</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>ACTL4305/5305</td>
 <td>2022</td>
 <td>Sandbox: Multi-coverage claim modelling for insurance packaged products</td>
 <td>IAG</td>
 <td><a href="https://www.youtube.com/watch?v=UBJVzFzWWLE">Event video</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>ACTL4305/5305</td>
 <td>2021</td>
 <td>Sandbox: Pricing models for SME building insurance with high-cardinality features</td>
 <td>Suncorp</td>
 <td><a href="https://www.youtube.com/watch?v=Dtdu2ipF9k0&amp;list=PLQf1Ysj37R5MmFrKJDQnncy_-HzMxfTE8&amp;index=9">Event video</a> · <a href="https://www.actuaries.asn.au/research-analysis/unsw-data-analytics-sandbox-empowers-young-actuaries-to-help-solve-industry-problems">UNSW Data Analytics Sandbox empowers young actuaries</a> (<em>Actuaries Digital</em>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>ACTL3142/5110</td>
 <td>2022</td>
 <td>Sandbox: Predicting claims inflation for commercial auto insurance pricing</td>
@@ -710,6 +723,45 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p>Briefing packs, datasets, deadlines, and assessment weightings are published on your <strong>course Moodle page</strong> each term and may differ from earlier offerings. Use this textbook for methods; use Moodle for the authoritative task sheet.</p>
 </div>
 </div>
+<script>
+// Google Analytics events for the Datathon section (sent through the existing gtag tag).
+document.addEventListener('DOMContentLoaded', function () {
+  var section = document.getElementById('datathon');
+  if (!section) return;
+  function send(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params);
+  }
+  // 1. Fire once per page view when the section heading is at least half visible.
+  var heading = section.querySelector('h1, h2');
+  if (heading && 'IntersectionObserver' in window) {
+    var seen = false;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !seen) {
+          seen = true;
+          send('datathon_view', { section: 'datathon' });
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    observer.observe(heading);
+  }
+  // 2. Click events for links inside the section.
+  section.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var name = 'datathon_link_click';
+    if (href.indexOf('mailto:') === 0) name = 'datathon_contact_click';
+    else if (href.indexOf('youtube.com') !== -1 || href.indexOf('youtu.be') !== -1) name = 'datathon_video_click';
+    send(name, {
+      link_url: href,
+      link_text: (a.textContent || '').trim().slice(0, 100),
+      transport_type: 'beacon'
+    });
+  });
+});
+</script>
 </section>
 <section id="teaching-in-tune" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-in-tune">AI-assisted music: Teaching in Tune</h2>
